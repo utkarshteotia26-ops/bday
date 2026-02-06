@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<style>
+    body{
+        margin:0;
+        height:100vh;
+        background:black;
+        color:#ffb6c1;
+        font-family:Segoe UI, sans-serif;
+        text-align:center;
+        overflow:hidden;
+    }
+
+    h1{
+        margin-top:60px;
+        font-size:40px;
+    }
+
+    .hidden-msg{
+        opacity:0;
+        transform:translateY(15px);
+        transition:all 1s ease;
+        margin-top:30px;
+        font-size:18px;
+    }
+
+    .show{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+    /* Floating stars */
+    .star{
+        position:absolute;
+        width:2px;
+        height:2px;
+        background:white;
+        animation: float 5s linear infinite;
+        opacity:0.8;
+    }
+
+    @keyframes float{
+        from{ transform:translateY(100vh); }
+        to{ transform:translateY(-10px); }
+    }
+</style>
+</head>
+
+<body onclick="handleClick()">
+
+<h1>Happy Birthday, Kakul 🎂</h1>
+<p>Tap anywhere ✨</p>
+
+<div class="hidden-msg" id="secret">
+    <p>
+        You are rare, gentle, and truly special.<br>
+        Today is about celebrating you and the light you bring 🖤
+    </p>
+</div>
+
+<script>
+    let clicks = 0;
+
+    function handleClick(){
+        clicks++;
+        if(clicks === 1){
+            document.getElementById("secret").classList.add("show");
+        }
+    }
+
+    function createStars(){
+        for(let i=0;i<40;i++){
+            const star=document.createElement("div");
+            star.className="star";
+            star.style.left=Math.random()*100+"vw";
+            star.style.animationDuration=(Math.random()*5+3)+"s";
+            document.body.appendChild(star);
+        }
+    }
+
+    createStars();
+</script>
+
+</body>
+</html>

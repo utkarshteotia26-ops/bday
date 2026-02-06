@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unlock</title>
+
+<style>
+    body{
+        margin:0;
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:linear-gradient(135deg, black, #ff4f9a);
+        font-family:Segoe UI, sans-serif;
+        color:white;
+    }
+
+    .card{
+        background:rgba(0,0,0,0.75);
+        padding:30px;
+        width:300px;
+        text-align:center;
+        border-radius:15px;
+        box-shadow:0 0 25px rgba(255,79,154,0.7);
+    }
+
+    input{
+        width:100%;
+        padding:10px;
+        margin:10px 0;
+        border:none;
+        border-radius:8px;
+        outline:none;
+    }
+
+    button{
+        padding:10px 25px;
+        border:none;
+        border-radius:20px;
+        background:#ff4f9a;
+        font-weight:bold;
+        cursor:pointer;
+    }
+
+    .error{
+        color:#ffb6c1;
+        margin-top:10px;
+        display:none;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Enter to Continue 🖤</h2>
+    <input type="text" id="name" placeholder="Your Name">
+    <input type="date" id="dob">
+    <button onclick="validate()">Unlock</button>
+    <div class="error" id="error">Wrong details ❌</div>
+</div>
+
+<script>
+    function validate(){
+        const name = document.getElementById("name").value.trim().toLowerCase();
+        const dob = document.getElementById("dob").value;
+
+        if(name === "kakul" && dob === "2007-02-08"){
+            window.location.href = "page2.html";
+        }else{
+            document.getElementById("error").style.display = "block";
+        }
+    }
+</script>
+
+</body>
+</html>
